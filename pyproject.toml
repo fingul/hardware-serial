@@ -1,7 +1,7 @@
 [project]
-name = "usbmania"
+name = "hardware-serial"
 version = "0.1.0"
-description = "Add your description here"
+description = "Cross-platform hardware serial retrieval (USB disks, MAC addresses)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

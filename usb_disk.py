@@ -8,20 +8,22 @@ from __future__ import annotations
 import platform
 import re
 import subprocess
-from dataclasses import dataclass
 from pathlib import Path
 
+from pydantic import BaseModel
 
-@dataclass(frozen=True, slots=True)
-class UsbDisk:
+
+class UsbDisk(BaseModel):
     """USB disk information."""
+
+    model_config = {"frozen": True}
 
     device: str  # e.g., "disk6" (macOS), "sda" (Linux), "\\\\.\\PhysicalDrive1" (Windows)
     serial: str  # Hardware serial number
-    product_name: str  # USB product name
-    vendor: str  # Vendor name
-    size_bytes: int  # Disk size in bytes
-    mount_points: tuple[str, ...]  # Mounted volumes
+    product_name: str = ""  # USB product name
+    vendor: str = ""  # Vendor name
+    size_bytes: int = 0  # Disk size in bytes
+    mount_points: tuple[str, ...] = ()  # Mounted volumes
 
 
 def get_usb_disks() -> list[UsbDisk]:

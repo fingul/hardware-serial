@@ -5,8 +5,10 @@ description = "Cross-platform hardware serial retrieval (USB disks, MAC addresse
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "anyio>=4.12.0",
-    "loguru>=0.7.3",
     "pydantic>=2.12.5",
-    "typer>=0.21.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
 ]
